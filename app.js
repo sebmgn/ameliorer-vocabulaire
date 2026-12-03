@@ -618,7 +618,7 @@ function renderSession(dir) {
   if (finished) { renderSessionDone(body); return; }
   const it = sess.items[sess.i], e = entryById(it.id);
   body.innerHTML = '<div class="stage solo"><div class="card-host"></div></div><div class="actions" id="session-actions"></div>' +
-    '<p class="keys"><span><kbd>Espace</kbd> retourner · <kbd>A</kbd> je savais · <kbd>R</kbd> à revoir · <kbd>F</kbd> focus</span></p>';
+    '<p class="keys"><span><kbd>Espace</kbd> retourner · <kbd>A</kbd> ou <kbd>←</kbd> je savais · <kbd>R</kbd> ou <kbd>→</kbd> à revoir · <kbd>F</kbd> focus</span></p>';
   sessCard = mountCard($(".card-host", body), e, { dir: dir === undefined ? 1 : dir, bonus: it.bonus, retry: it.retry, onFlip: paintSessionActions });
   paintSessionActions();
 }
