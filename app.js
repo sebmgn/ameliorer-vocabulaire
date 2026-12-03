@@ -452,7 +452,7 @@ const searchCache = new WeakMap();
 function searchText(e) {
   let s = searchCache.get(e);
   if (s === undefined) {
-    s = Core.fold([e.mot, e.def, e.syn, e.ex, e.auteur].join(" "));
+    s = Core.fold([e.mot, e.def, e.syn, e.ex, e.auteur, e.src ? SOURCE_LABELS[e.src] || e.src : ""].join(" "));
     searchCache.set(e, s);
   }
   return s;
@@ -498,6 +498,7 @@ function badgesHTML(e, o) {
   const b = [];
   if (o && o.bonus) b.push('<span class="badge bonus">🎁 Bonus</span>');
   if (o && o.retry) b.push('<span class="badge retry">2ᵉ essai</span>');
+  if (e.src) b.push('<span class="badge src">' + esc(SOURCE_LABELS[e.src] || e.src) + "</span>");
   if (isNew(e)) b.push('<span class="badge new">Nouveau</span>');
   const t = tagOf(e.id);
   if (t === "a_apprendre") b.push('<span class="badge todo">À apprendre</span>');
@@ -825,6 +826,11 @@ const STATS = [
   ["untagged", "Sans étiquette", e => !tagOf(e.id) && !isFocus(e.id)],
   ["nouveautes", "🎉 Nouveautés", e => isNew(e)],
 ];
+// Une puce de filtre par provenance présente dans le carnet (ex. « Transdev »).
+const SOURCE_LABELS = { transdev: "Transdev" };
+Array.from(new Set(BASE.map(e => e.src).filter(Boolean))).forEach(src => {
+  STATS.push(["src-" + src, "🏷️ " + (SOURCE_LABELS[src] || src), e => e.src === src]);
+});
 const statTest = key => STATS.filter(s => s[0] === key)[0][2];
 function syncOrder() {
   const b = st.browse, known = {};

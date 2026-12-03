@@ -246,6 +246,8 @@ h1 { font: 600 30px/1.1 var(--serif); letter-spacing: -.015em; }
 .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .badge.new { background: var(--new-bg); color: var(--new); }
+.badge.src { background: var(--ink); color: var(--surface); letter-spacing: .02em; }
+.definition code { font-size: .9em; }
 .badge.todo { background: var(--again-bg); color: var(--again); }
 .badge.done { background: var(--good-bg); color: var(--good); }
 .badge.focus, .badge.bonus { background: var(--gold-bg); color: #7A5900; }
